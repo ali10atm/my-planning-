@@ -1,94 +1,195 @@
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+/* =========================
+   StudyFlow Header
+========================= */
 
-body {
-    font-family: Arial, sans-serif;
-    background: #f8fafc;
-    color: #1e293b;
-}
-
-.container {
-    width: 90%;
-    max-width: 1200px;
-    margin: 0 auto;
-}
-
-.main-header {
-    background: #ffffff;
-    border-bottom: 1px solid #e2e8f0;
+.site-header {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid #eeeeF5;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 }
 
 .header-container {
-    min-height: 75px;
+    max-width: 1200px;
+    min-height: 82px;
+    margin: 0 auto;
+    padding: 0 30px;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
-}
-
-.logo {
-    font-size: 25px;
-    font-weight: bold;
-    color: #1e293b;
-    text-decoration: none;
-}
-
-.logo span {
-    color: #6366f1;
-}
-
-.main-nav {
-    display: flex;
     gap: 30px;
 }
 
-.main-nav a {
+/* Logo */
+
+.logo a {
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: #5145cd;
     text-decoration: none;
-    color: #64748b;
-    font-size: 14px;
+    white-space: nowrap;
+}
+
+.logo a:hover {
+    color: #392fa8;
+}
+
+/* Navigation */
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+}
+
+.main-nav a {
+    position: relative;
+    color: #55566a;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+.main-nav a::after {
+    content: "";
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #5145cd;
+    transition: width 0.25s ease;
 }
 
 .main-nav a:hover {
-    color: #6366f1;
+    color: #5145cd;
 }
+
+.main-nav a:hover::after {
+    width: 100%;
+}
+
+/* Header Actions */
 
 .header-actions {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 12px;
 }
 
-.login-btn,
-.signup-btn {
-    text-decoration: none;
+.header-actions form {
+    margin: 0;
+}
+
+/* Buttons */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 42px;
+    padding: 0 21px;
+
+    border-radius: 9px;
+    border: 1px solid transparent;
+
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 700;
+    text-decoration: none;
+
+    cursor: pointer;
+    transition: all 0.25s ease;
 }
 
-.login-btn {
-    color: #334155;
+/* Login */
+
+.btn-login {
+    color: #5145cd;
+    background: transparent;
 }
 
-.signup-btn {
-    background: #6366f1;
-    color: white;
-    padding: 11px 20px;
-    border-radius: 8px;
+.btn-login:hover {
+    background: #f3f1ff;
 }
 
-.signup-btn:hover {
-    background: #4f46e5;
+/* Register */
+
+.btn-register {
+    color: #ffffff;
+    background: #5145cd;
+    box-shadow: 0 4px 10px rgba(81, 69, 205, 0.18);
 }
 
-@media (max-width: 650px) {
-    .main-nav {
-        display: none;
+.btn-register:hover {
+    background: #4035b4;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(81, 69, 205, 0.25);
+}
+
+/* User Info */
+
+.welcome-user {
+    color: #38384b;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Logout */
+
+.btn-logout {
+    color: #dc4444;
+    background: #fff1f1;
+    border-color: #ffe0e0;
+}
+
+.btn-logout:hover {
+    background: #ffe2e2;
+    transform: translateY(-2px);
+}
+
+/* Responsive */
+
+@media (max-width: 850px) {
+    .header-container {
+        padding: 18px 22px;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
     }
 
+    .main-nav {
+        gap: 22px;
+    }
+}
+
+@media (max-width: 520px) {
     .header-container {
-        min-height: 65px;
+        flex-direction: column;
+        gap: 17px;
+    }
+
+    .logo a {
+        font-size: 25px;
+    }
+
+    .main-nav {
+        gap: 18px;
+    }
+
+    .main-nav a {
+        font-size: 13px;
+    }
+
+    .header-actions {
+        justify-content: center;
+        flex-wrap: wrap;
     }
 }
